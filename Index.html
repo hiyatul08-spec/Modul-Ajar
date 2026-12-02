@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Perangkat Ajar Kurikulum Merdeka Standar Resmi</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @media print {
+            .no-print { display: none !important; }
+            .print-area { width: 100% !important; margin: 0 !important; padding: 0 !important; box-shadow: none !important; }
+            body { background-color: white !important; font-size: 11pt; }
+            .tab-content { display: block !important; }
+            .tab-content + .tab-content { page-break-before: always; break-before: page; margin-top: 0 !important; }
+            .page-break { page-break-before: always; break-before: page; }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 font-sans text-slate-800">
+
+    <!-- Header Navbar -->
+    <header class="bg-indigo-900 text-white px-6 py-3 flex justify-between items-center shadow-md no-print">
+        <div class="flex items-center space-x-3">
+            <i class="fa-solid fa-graduation-cap text-2xl text-amber-400"></i>
+            <div>
+                <h1 class="font-bold text-base md:text-lg leading-tight">Generator Perangkat Ajar Kurikulum Merdeka</h1>
+                <p class="text-xs text-indigo-200">Modul Ajar Standar Kemendikbud, ATP, LKPD, Bahan Ajar, Asesmen & Remedial</p>
+            </div>
+        </div>
+        <div class="flex gap-2">
+            <button onclick="downloadWord()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs md:text-sm px-3 py-2 rounded-lg font-medium transition flex items-center gap-1.5 shadow">
+                <i class="fa-solid fa-file-word"></i> Download .DOCX
+            </button>
+            <button onclick="window.print()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs md:text-sm px-3 py-2 rounded-lg font-medium transition flex items-center gap-1.5 shadow">
+                <i class="fa-solid fa-print"></i> Cetak / PDF
+            </button>
+        </div>
+    </header>
+
+    <div class="max-w-[1600px] mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- PANEL KIRI: PENGATURAN AJAR -->
+        <aside class="lg:col-span-4 xl:col-span-3 bg-white p-5 rounded-xl shadow-sm border border-slate-200 h-fit no-print">
+            <div class="flex justify-between items-center mb-4 pb-2 border-b">
+                <h2 class="font-bold text-indigo-900 text-base flex items-center gap-2">
+                    <i class="fa-solid fa-sliders"></i> Pengaturan Ajar
+                </h2>
+                <span class="text-xs text-indigo-600 cursor-pointer font-medium hover:underline" onclick="resetForm()">Reset</span>
+            </div>
+
+            <form id="formPengaturan" onsubmit="generatePerangkat(event)" class="space-y-4">
+                
+                <!-- JENJANG & KELAS -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Jenjang & Kelas / Fase</label>
+                    <select id="inputJenjang" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-xs focus:ring-2 focus:ring-indigo-500">
+                        <option value="SD_1">SD / MI - Kelas 1 (Fase A)</option>
+                        <option value="SD_2">SD / MI - Kelas 2 (Fase A)</option>
+                        <option value="SD_3">SD / MI - Kelas 3 (Fase B)</option>
+                        <option value="SD_4">SD / MI - Kelas 4 (Fase B)</option>
+                        <option value="SD_5">SD / MI - Kelas 5 (Fase C)</option>
+                        <option value="SD_6">SD / MI - Kelas 6 (Fase C)</option>
+                        <option value="SMP_7" selected>SMP / MTs - Kelas 7 (Fase D)</option>
+                        <option value="SMP_8">SMP / MTs - Kelas 8 (Fase D)</option>
+                        <option value="SMP_9">SMP / MTs - Kelas 9 (Fase D)</option>
+                        <option value="SMA_10">SMA / MA / SMK - Kelas 10 (Fase E)</option>
+                        <option value="SMA_11">SMA / MA / SMK - Kelas 11 (Fase F)</option>
+                        <option value="SMA_12">SMA / MA / SMK - Kelas 12 (Fase F)</option>
+                    </select>
+                </div>
+
+                <!-- MATA PELAJARAN -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Mata Pelajaran (Umum & Kemenag)</label>
+                    <select id="inputMapel" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-xs focus:ring-2 focus:ring-indigo-500">
+                        <optgroup label="Rumpun Mapel Kemenag (Madrasah / PAI)">
+                            <option value="Al-Qur'an Hadis">Al-Qur'an Hadis</option>
+                            <option value="Akidah Akhlak">Akidah Akhlak</option>
+                            <option value="Fikih">Fikih</option>
+                            <option value="Sejarah Kebudayaan Islam (SKI)">Sejarah Kebudayaan Islam (SKI)</option>
+                            <option value="Bahasa Arab">Bahasa Arab</option>
+                            <option value="Ilmu Tafsir">Ilmu Tafsir (MA Keagamaan)</option>
+                            <option value="Ilmu Hadis">Ilmu Hadis (MA Keagamaan)</option>
+                            <option value="Ushul Fikih">Ushul Fikih (MA Keagamaan)</option>
+                            <option value="Ilmu Kalam">Ilmu Kalam (MA Keagamaan)</option>
+                            <option value="Akhlak Tasawuf">Akhlak Tasawuf (MA Keagamaan)</option>
+                        </optgroup>
+                        <optgroup label="Pendidikan Agama (Sekolah Umum)">
+                            <option value="Pendidikan Agama Islam & Budi Pekerti">Pendidikan Agama Islam & Budi Pekerti</option>
+                            <option value="Pendidikan Agama Kristen & Budi Pekerti">Pendidikan Agama Kristen & Budi Pekerti</option>
+                            <option value="Pendidikan Agama Katolik & Budi Pekerti">Pendidikan Agama Katolik & Budi Pekerti</option>
+                            <option value="Pendidikan Agama Hindu & Budi Pekerti">Pendidikan Agama Hindu & Budi Pekerti</option>
+                            <option value="Pendidikan Agama Buddha & Budi Pekerti">Pendidikan Agama Buddha & Budi Pekerti</option>
+                            <option value="Pendidikan Agama Khonghucu & Budi Pekerti">Pendidikan Agama Khonghucu & Budi Pekerti</option>
+                        </optgroup>
+                        <optgroup label="Mata Pelajaran Wajib & Umum">
+                            <option value="Pendidikan Pancasila" selected>Pendidikan Pancasila</option>
+                            <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+                            <option value="Matematika">Matematika</option>
+                            <option value="Matematika Tingkat Lanjut">Matematika Tingkat Lanjut</option>
+                            <option value="Bahasa Inggris">Bahasa Inggris</option>
+                            <option value="Bahasa Inggris Tingkat Lanjut">Bahasa Inggris Tingkat Lanjut</option>
+                            <option value="Ilmu Pengetahuan Alam dan Sosial (IPAS)">IPAS (SD/MI)</option>
+                            <option value="Ilmu Pengetahuan Alam (IPA)">Ilmu Pengetahuan Alam (IPA)</option>
+                            <option value="Ilmu Pengetahuan Sosial (IPS)">Ilmu Pengetahuan Sosial (IPS)</option>
+                            <option value="Pendidikan Jasmani, Olahraga, dan Kesehatan (PJOK)">PJOK</option>
+                            <option value="Informatika">Informatika</option>
+                            <option value="Koding dan Kecerdasan Artifisial">Koding dan Kecerdasan Artifisial</option>
+                            <option value="Sejarah">Sejarah</option>
+                            <option value="Sejarah Tingkat Lanjut">Sejarah Tingkat Lanjut</option>
+                        </optgroup>
+                        <optgroup label="Rumpun MIPA & IPS (SMA / MA)">
+                            <option value="Fisika">Fisika</option>
+                            <option value="Kimia">Kimia</option>
+                            <option value="Biologi">Biologi</option>
+                            <option value="Sosiologi">Sosiologi</option>
+                            <option value="Ekonomi">Ekonomi</option>
+                            <option value="Geografi">Geografi</option>
+                            <option value="Antropologi">Antropologi</option>
+                        </optgroup>
+                        <optgroup label="Seni, Prakarya, Bahasa & Muatan Lokal">
+                            <option value="Seni Musik">Seni Musik</option>
+                            <option value="Seni Rupa">Seni Rupa</option>
+                            <option value="Seni Teater">Seni Teater</option>
+                            <option value="Seni Tari">Seni Tari</option>
+                            <option value="Prakarya dan Kewirausahaan (PKWU)">Prakarya dan Kewirausahaan (PKWU)</option>
+                            <option value="Prakarya - Budidaya">Prakarya - Budidaya</option>
+                            <option value="Prakarya - Kerajinan">Prakarya - Kerajinan</option>
+                            <option value="Prakarya - Rekayasa">Prakarya - Rekayasa</option>
+                            <option value="Prakarya - Pengolahan">Prakarya - Pengolahan</option>
+                            <option value="Bahasa Daerah / Muatan Lokal">Bahasa Daerah / Muatan Lokal</option>
+                            <option value="Bahasa Asing Lainnya (Jepang/Jerman/Mandarin/Prancis/Korea)">Bahasa Asing Lainnya</option>
+                            <option value="Projek Penguatan Profil Pelajar Pancasila (P5 / P5RA)">Projek P5 / P5RA</option>
+                            <option value="Bimbingan dan Konseling (BK)">Bimbingan dan Konseling (BK)</option>
+                        </optgroup>
+                        <optgroup label="Kejuruan (SMK / MAK)">
+                            <option value="Dasar-Dasar Program Keahlian">Dasar-Dasar Program Keahlian</option>
+                            <option value="Konsentrasi Keahlian">Konsentrasi Keahlian</option>
+                            <option value="Projek Kreatif dan Kewirausahaan">Projek Kreatif dan Kewirausahaan</option>
+                            <option value="Projek IPAS (SMK/MAK)">Projek IPAS (SMK/MAK)</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <!-- BAB / TOPIK UTAMA -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Bab / Topik Utama</label>
+                    <input type="text" id="inputBab" value="AMANAH" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-xs focus:ring-2 focus:ring-indigo-500">
+                </div>
+
+                <!-- ALOKASI WAKTU -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Alokasi Waktu</label>
+                    <select id="inputWaktu" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-xs focus:ring-2 focus:ring-indigo-500">
+                        <option value="2 JP x 35 Menit">2 JP x 35 Menit (SD)</option>
+                        <option value="2 JP x 40 Menit" selected>2 JP x 40 Menit (SMP)</option>
+                        <option value="2 JP x 45 Menit">2 JP x 45 Menit (SMA/SMK)</option>
+                    </select>
+                </div>
+
+                <!-- MODEL PEMBELAJARAN -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Model Pembelajaran</label>
+                    <select id="inputModel" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-xs focus:ring-2 focus:ring-indigo-500">
+                        <option value="Problem Based Learning (PBL)">Problem Based Learning (PBL)</option>
+                        <option value="Project Based Learning (PjBL)">Project Based Learning (PjBL)</option>
+                        <option value="Discovery Learning">Discovery Learning</option>
+                    </select>
+                </div>
+
+                <!-- IDENTITAS SEKOLAH & GURU -->
+                <div class="border-t pt-3 space-y-2">
+                    <span class="block text-xs font-bold text-indigo-900 uppercase tracking-wide">Identitas Dokumen</span>
+                    <div>
+                        <label class="block text-[11px] text-slate-600">Nama Guru</label>
+                        <input type="text" id="inputGuru" value="Ahmad Fauzi, S.Pd.I." class="w-full bg-slate-50 border border-slate-300 rounded p-1.5 text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-slate-600">NIP Guru</label>
+                        <input type="text" id="inputNipGuru" value="19880512 201503 1 002" class="w-full bg-slate-50 border border-slate-300 rounded p-1.5 text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-slate-600">Nama Kepala Sekolah</label>
+                        <input type="text" id="inputKepala" value="Drs. H. Muhammad Ridwan, M.Pd." class="w-full bg-slate-50 border border-slate-300 rounded p-1.5 text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-slate-600">NIP Kepala Sekolah</label>
+                        <input type="text" id="inputNipKepala" value="19730814 199903 1 001" class="w-full bg-slate-50 border border-slate-300 rounded p-1.5 text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-slate-600">Satuan Pendidikan</label>
+                        <input type="text" id="inputSekolah" value="MTs / SMP Negeri 1 Pembelajaran" class="w-full bg-slate-50 border border-slate-300 rounded p-1.5 text-xs">
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-lg shadow transition flex items-center justify-center gap-2 text-xs">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Perangkat Ajar
+                </button>
+            </form>
+        </aside>
+
+        <!-- PANEL KANAN: PREVIEW DOKUMEN -->
+        <main class="lg:col-span-8 xl:col-span-9 bg-white rounded-xl shadow-sm border border-slate-200 print-area flex flex-col" id="exportContent">
+            
+            <!-- TAB HEADER -->
+            <div class="border-b bg-slate-50/80 rounded-t-xl px-4 pt-3 overflow-x-auto no-print">
+                <div class="flex space-x-2 min-w-max border-b-2 border-transparent">
+                    <button onclick="switchTab('tab1')" id="btn-tab1" class="tab-btn active-tab flex items-center gap-2 px-3.5 py-2 text-xs md:text-sm font-semibold border-b-2 border-indigo-600 text-indigo-600">
+                        <i class="fa-solid fa-file-lines"></i> 1. Modul Ajar
+                    </button>
+                    <button onclick="switchTab('tab2')" id="btn-tab2" class="tab-btn flex items-center gap-2 px-3.5 py-2 text-xs md:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800">
+                        <i class="fa-solid fa-sitemap"></i> 2. ATP
+                    </button>
+                    <button onclick="switchTab('tab3')" id="btn-tab3" class="tab-btn flex items-center gap-2 px-3.5 py-2 text-xs md:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800">
+                        <i class="fa-solid fa-pen-ruler"></i> 3. LKPD
+                    </button>
+                    <button onclick="switchTab('tab4')" id="btn-tab4" class="tab-btn flex items-center gap-2 px-3.5 py-2 text-xs md:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800">
+                        <i class="fa-solid fa-book-open"></i> 4. Bahan Ajar
+                    </button>
+                    <button onclick="switchTab('tab5')" id="btn-tab5" class="tab-btn flex items-center gap-2 px-3.5 py-2 text-xs md:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800">
+                        <i class="fa-solid fa-clipboard-check"></i> 5. Asesmen Lengkap
+                    </button>
+                    <button onclick="switchTab('tab6')" id="btn-tab6" class="tab-btn flex items-center gap-2 px-3.5 py-2 text-xs md:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800">
+                        <i class="fa-solid fa-chart-line"></i> 6. Pengayaan & Remedial
+                    </button>
+                </div>
+            </div>
+
+            <!-- DOKUMEN CONTAINER -->
+            <div class="p-6 md:p-8 space-y-6 text-slate-800 leading-relaxed flex-1">
+                
+                <!-- HEADER DOKUMEN UTAMA -->
+                <div class="doc-main-header text-center pb-4 border-b-2 border-indigo-900">
+                    <h1 class="text-lg md:text-xl font-black text-indigo-950 uppercase tracking-wide">PERANGKAT AJAR KURIKULUM MERDEKA</h1>
+                    <h2 class="text-sm md:text-base font-bold text-indigo-800 uppercase mt-1">
+                        MATA PELAJARAN: <span class="out-mapel">Pendidikan Pancasila</span> | <span class="out-jenjang-text">SMP / MTs - Kelas 7 (Fase D)</span>
+                    </h2>
+                    <p class="text-xs md:text-sm font-medium text-slate-600 mt-1">
+                        Bab / Topik Utama: <span class="out-bab">AMANAH</span> | Alokasi Waktu: <span class="out-waktu">2 JP x 40 Menit</span>
+                    </p>
+                </div>
+
+                <!-- TAB 1: MODUL AJAR LENGKAP STANDAR KEMENDIKBUD -->
+                <div id="tab1" class="tab-content space-y-6">
+                    <div class="bg-indigo-700 text-white px-3 py-1 font-bold text-xs rounded w-fit uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-file-lines"></i> 1. MODUL AJAR (RPP PLUS STANDAR RESMI)
+                    </div>
+
+                    <!-- I. INFORMASI UMUM -->
+                    <div>
+                        <h3 class="font-bold text-indigo-900 border-b-2 border-indigo-200 pb-1 mb-3 text-xs md:text-sm uppercase">I. INFORMASI UMUM</h3>
+                        <div class="info-umum-grid bg-slate-50 border border-slate-200 rounded-lg p-4 grid grid-cols-1 md:grid-cols-2 gap-y-2.5 gap-x-8 text-xs md:text-sm">
+                            <div class="space-y-2">
+                                <div class="flex items-center">
+                                    <span class="w-44 font-semibold text-slate-600 shrink-0">Nama Penyusun</span>
+                                    <span class="mr-2 font-bold text-slate-400">:</span>
+                                    <span class="out-guru font-medium text-slate-800">Ahmad Fauzi, S.Pd.I.</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="w-44 font-semibold text-slate-600 shrink-0">Satuan Pendidikan</span>
+                                    <span class="mr-2 font-bold text-slate-400">:</span>
+                                    <span class="out-sekolah font-medium text-slate-800">MTs / SMP Negeri 1 Pembelajaran</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="w-44 font-semibold text-slate-600 shrink-0">Mata Pelajaran</span>
+                                    <span class="mr-2 font-bold text-slate-400">:</span>
+                                    <span class="out-mapel font-medium text-slate-800">Pendidikan Pancasila</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="w-44 font-semibold text-slate-600 shrink-0">Jenjang / Kelas / Fase</span>
+                                    <span class="mr-2 font-bold text-slate-400">:</span>
+                                    <span class="out-jenjang-text font-medium text-slate-800">SMP / MTs - Kelas 7 (Fase D)</span>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <div class="flex items-center">
+                                    <span class="w-44 font-semibold text-slate-600 shrink-0">Tahun Ajaran / Sem</span>
+                                    <span class="mr-2 font-bold text-slate-400">:</span>
+                                    <span class="font-medium text-slate-800">2026/2027 (Ganjil)</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="w-44 font-semibold text-slate-600 shrink-0">Alokasi Waktu</span>
+                                    <span class="mr-2 font-bold text-slate-400">:</span>
+                                    <span class="out-waktu font-medium text-slate-800">2 JP x 40 Menit</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="w-44 font-semibold text-slate-600 shrink-0">Model Pembelajaran</span>
+                                    <span class="mr-2 font-bold text-slate-400">:</span>
+                                    <span class="out-model font-medium text-slate-800">Problem Based Learning (PBL)</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="w-44 font-semibold text-slate-600 shrink-0">Target Peserta Didik</span>
+                                    <span class="mr-2 font-bold text-slate-400">:</span>
+                                    <span class="font-medium text-slate-800">Reguler / Tipikal (28-32 Siswa)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- II. KOMPONEN INTI -->
+                    <div class="space-y-4">
+                        <h3 class="font-bold text-indigo-900 border-b-2 border-indigo-200 pb-1 text-xs md:text-sm uppercase">II. KOMPONEN INTI</h3>
+                        
+                        <div class="text-xs md:text-sm space-y-3">
+                            <div>
+                                <h4 class="font-bold text-slate-800 mb-1">A. Tujuan Pembelajaran (TP)</h4>
+                                <ul class="list-disc list-inside text-slate-700 space-y-1 pl-2">
+                                    <li>Peserta didik mampu menjelaskan makna dan konsep nilai <span class="out-bab">AMANAH</span> dalam mata pelajaran <span class="out-mapel">Pendidikan Pancasila</span> secara komprehensif.</li>
+                                    <li>Peserta didik mampu mengidentifikasi serta menganalisis contoh perilaku yang mencerminkan dan melanggar sikap <span class="out-bab">AMANAH</span> di lingkungan sekolah dan masyarakat.</li>
+                                    <li>Peserta didik mampu merumuskan solusi atas masalah tidak menjaga <span class="out-bab">AMANAH</span> melalui kerja sama diskusi kelompok secara kritis.</li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <h4 class="font-bold text-slate-800 mb-1">B. Pemahaman Bermakna</h4>
+                                <p class="text-slate-700 pl-3 border-l-2 border-indigo-500">
+                                    Penerapan nilai <span class="out-bab">AMANAH</span> membangun integritas, kepercayaan, dan keharmonisan hidup bersosial. Sikap bertanggung jawab atas kewajiban yang diberikan akan membentuk karakter pribadi yang unggul dan dapat diandalkan.
+                                </p>
+                            </div>
+
+                            <div>
+                                <h4 class="font-bold text-slate-800 mb-1">C. Pertanyaan Pemantik</h4>
+                                <ul class="list-disc list-inside text-slate-700 space-y-1 pl-2">
+                                    <li>Mengapa kepercayaan orang lain kepada kita sangat mahal harganya?</li>
+                                    <li>Apa akibat yang kamu rasakan apabila seseorang tidak menjalankan <span class="out-bab">AMANAH</span> yang dipercayakan kepadanya?</li>
+                                    <li>Bagaimana tindakan konkrit kamu di sekolah ketika diberi tugas kelompok oleh guru?</li>
+                                </ul>
+                            </div>
+
+                            <!-- LANGKAH-LANGKAH PEMBELAJARAN DETAIL -->
+                            <div>
+                                <h4 class="font-bold text-slate-800 mb-2">D. Kegiatan Pembelajaran (Sintaks <span class="out-model">Problem Based Learning (PBL)</span>)</h4>
+                                
+                                <div class="space-y-3">
+                                    <!-- Pendahuluan -->
+                                    <div class="border border-slate-200 rounded p-3 bg-slate-50">
+                                        <span class="font-bold text-indigo-900 block mb-1">1. Kegiatan Pendahuluan (10 Menit)</span>
+                                        <ul class="list-disc list-inside text-slate-700 space-y-1 pl-2">
+                                            <li>Guru membuka pembelajaran dengan salam, berdoa bersama, dan mengecek kehadiran siswa.</li>
+                                            <li>Guru melakukan apersepsi terkait materi sebelumnya dan menyambungkannya dengan topik <span class="out-bab">AMANAH</span>.</li>
+                                            <li>Guru menyampaikan tujuan pembelajaran, alur kegiatan, dan skema penilaian hari ini.</li>
+                                            <li>Guru memberikan pertanyaan pemantik untuk memotivasi rasa ingin tahu siswa.</li>
+                                        </ul>
+                                    </div>
+
+                                    <!-- Inti -->
+                                    <div class="border border-slate-200 rounded p-3 bg-slate-50">
+                                        <span class="font-bold text-indigo-900 block mb-1">2. Kegiatan Inti (60 Menit)</span>
+                                        <div class="space-y-2 text-slate-700 pl-2">
+                                            <p><strong>Fase 1: Orientasi Peserta Didik pada Masalah</strong><br>
+                                            Guru menyajikan artikel/studi kasus nyata mengenai fenomena pelanggaran <span class="out-bab">AMANAH</span> di lingkungan sekitar. Siswa mengamati dan mengidentifikasi masalah utama.</p>
+                                            
+                                            <p><strong>Fase 2: Mengorganisasikan Peserta Didik</strong><br>
+                                            Siswa dibagi menjadi beberapa kelompok heterogen (4-5 siswa). Guru membagikan LKPD dan menjelaskan petunjuk pengerjaan diskusi.</p>
+                                            
+                                            <p><strong>Fase 3: Membimbing Penyelidikan Individu maupun Kelompok</strong><br>
+                                            Siswa mengumpulkan informasi dari Buku Siswa dan Bahan Ajar untuk merumuskan solusi atas masalah <span class="out-bab">AMANAH</span>. Guru berkeliling memfasilitasi diskusi.</p>
+                                            
+                                            <p><strong>Fase 4: Mengembangkan dan Menyajikan Hasil Karya</strong><br>
+                                            Masing-masing kelompok menyusun hasil diskusi pada lembar LKPD dan menyiapkan perwakilan untuk melakukan presentasi di depan kelas.</p>
+                                            
+                                            <p><strong>Fase 5: Menganalisis dan Mengevaluasi Proses Pemecahan Masalah</strong><br>
+                                            Kelompok lain memberikan tanggapan/pertanyaan. Guru memberikan klarifikasi, apresiasi, dan penguatan terhadap hasil presentasi siswa.</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Penutup -->
+                                    <div class="border border-slate-200 rounded p-3 bg-slate-50">
+                                        <span class="font-bold text-indigo-900 block mb-1">3. Kegiatan Penutup (10 Menit)</span>
+                                        <ul class="list-disc list-inside text-slate-700 space-y-1 pl-2">
+                                            <li>Siswa bersama guru menyimpulkan poin-poin utama materi <span class="out-bab">AMANAH</span>.</li>
+                                            <li>Siswa melakukan refleksi pembelajaran (apa yang dipahami, apa yang masih membingungkan).</li>
+                                            <li>Guru memberikan tes asesmen sumatif / kuis singkat.</li>
+                                            <li>Guru menyampaikan rencana materi untuk pertemuan berikutnya dan menutup kegiatan dengan doa serta salam.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h4 class="font-bold text-slate-800 mb-1">E. Asesmen Pembelajaran</h4>
+                                <ul class="list-disc list-inside text-slate-700 space-y-1 pl-2">
+                                    <li><strong>Asesmen Diagnostik:</strong> Kuis pemantik kognitif awal sebelum materi dimulai.</li>
+                                    <li><strong>Asesmen Formatif:</strong> Observasi sikap (Profil Pelajar Pancasila) dan penilaian unjuk kerja presentasi kelompok.</li>
+                                    <li><strong>Asesmen Sumatif:</strong> Tes tertulis (Pilihan Ganda & Uraian) di akhir materi.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: ATP LENGKAP TABLE -->
+                <div id="tab2" class="tab-content hidden space-y-4">
+                    <div class="bg-indigo-700 text-white px-3 py-1 font-bold text-xs rounded w-fit uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-sitemap"></i> 2. ALUR TUJUAN PEMBELAJARAN (ATP) LENGKAP
+                    </div>
+                    
+                    <p class="text-xs text-slate-600">Alur Tujuan Pembelajaran disusun secara sistematis berdasarkan Capaian Pembelajaran (CP) Elemen Kurikulum Merdeka:</p>
+
+                    <div class="overflow-x-auto text-xs">
+                        <table class="w-full text-left border-collapse border border-slate-300">
+                            <thead>
+                                <tr class="bg-indigo-900 text-white uppercase text-center">
+                                    <th class="p-2 border border-slate-300 w-28">Elemen</th>
+                                    <th class="p-2 border border-slate-300">Capaian Pembelajaran (CP)</th>
+                                    <th class="p-2 border border-slate-300">Tujuan Pembelajaran (TP)</th>
+                                    <th class="p-2 border border-slate-300">Indikator Ketercapaian (IKTP)</th>
+                                    <th class="p-2 border border-slate-300 w-24">Alokasi</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white">
+                                <tr>
+                                    <td class="p-2 border border-slate-300 font-bold text-center">Pemahaman & Akhlak</td>
+                                    <td class="p-2 border border-slate-300">Peserta didik mampu memahami, menganalisis, dan menginternalisasi nilai-nilai <span class="out-bab">AMANAH</span> pada <span class="out-mapel">Pendidikan Pancasila</span> untuk diterapkan dalam kehidupan pribadi, sekolah, dan bermasyarakat.</td>
+                                    <td class="p-2 border border-slate-300">
+                                        1. Menganalisis definisi dan pentingnya nilai <span class="out-bab">AMANAH</span>.<br>
+                                        2. Menunjukkan perilaku bertanggung jawab dalam tugas sehari-hari.<br>
+                                        3. Merumuskan solusi atas bentuk pelanggaran komitmen sosial.
+                                    </td>
+                                    <td class="p-2 border border-slate-300">
+                                        • Mampu mendeskripsikan arti <span class="out-bab">AMANAH</span>.<br>
+                                        • Mampu menyebutkan 3 contoh sikap tepat.<br>
+                                        • Aktif dan kritis saat diskusi kelompok.
+                                    </td>
+                                    <td class="p-2 border border-slate-300 text-center font-semibold"><span class="out-waktu">2 JP x 40 Menit</span></td>
+                                </tr>
+                                <tr class="bg-slate-50">
+                                    <td class="p-2 border border-slate-300 font-bold text-center">Penerapan Praktis</td>
+                                    <td class="p-2 border border-slate-300">Peserta didik mampu mempraktikkan perilaku <span class="out-bab">AMANAH</span> dalam kehidupan nyata sebagai bentuk partisipasi warga negara/sekolah yang bertanggung jawab.</td>
+                                    <td class="p-2 border border-slate-300">
+                                        1. Menyusun rencana aksi nyata pelaksanaan <span class="out-bab">AMANAH</span> di lingkungan kelas.<br>
+                                        2. Mempraktikkan kedisiplinan dan kejujuran pada tugas sekolah.
+                                    </td>
+                                    <td class="p-2 border border-slate-300">
+                                        • Mampu menyelesaikan LKPD tepat waktu.<br>
+                                        • Menunjukkan kekonsistenan antara kata dan perbuatan.
+                                    </td>
+                                    <td class="p-2 border border-slate-300 text-center font-semibold"><span class="out-waktu">2 JP x 40 Menit</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- TAB 3: LKPD LENGKAP (2 VERSI: KELOMPOK & INDIVIDU) -->
+                <div id="tab3" class="tab-content hidden space-y-6">
+                    <div class="bg-indigo-700 text-white px-3 py-1 font-bold text-xs rounded w-fit uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-pen-ruler"></i> 3. LEMBAR KERJA PESERTA DIDIK (LKPD) — KELOMPOK & INDIVIDU
+                    </div>
+                    
+                    <!-- VERSI 1: LKPD KELOMPOK -->
+                    <div class="lkpd-versi-kelompok border border-slate-300 p-5 rounded-lg bg-slate-50 space-y-4 text-xs md:text-sm">
+                        <div class="flex justify-between items-center border-b pb-3">
+                            <div class="text-center flex-1">
+                                <h3 class="font-black text-indigo-950 text-base uppercase">LEMBAR KERJA PESERTA DIDIK (LKPD KELOMPOK)</h3>
+                                <p class="text-xs text-slate-600">Mata Pelajaran: <span class="out-mapel">Pendidikan Pancasila</span> | Topik: <span class="out-bab">AMANAH</span></p>
+                            </div>
+                        </div>
+
+                        <!-- IDENTITAS KELOMPOK -->
+                        <div class="lkpd-identitas-grid grid grid-cols-1 md:grid-cols-2 gap-4 bg-white p-3 rounded border border-slate-200">
+                            <div class="space-y-1.5">
+                                <div class="flex items-center">
+                                    <span class="w-36 font-semibold text-slate-700 shrink-0">Nama Kelompok</span>
+                                    <span class="mr-2 font-bold text-slate-400">:</span>
+                                    <span class="text-slate-600">....................................</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="w-36 font-semibold text-slate-700 shrink-0">Kelas / Fase</span>
+                                    <span class="mr-2 font-bold text-slate-400">:</span>
+                                    <span class="out-jenjang-text font-medium text-slate-800">SMP / MTs - Kelas 7 (Fase D)</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="w-36 font-semibold text-slate-700 shrink-0">Hari / Tanggal</span>
+                                    <span class="mr-2 font-bold text-slate-400">:</span>
+                                    <span class="text-slate-600">....................................</span>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-slate-700 mb-1">Anggota Kelompok :</p>
+                                <ol class="list-decimal list-inside text-slate-600 text-xs space-y-0.5">
+                                    <li>........................................................ (Ketua)</li>
+                                    <li>........................................................</li>
+                                    <li>........................................................</li>
+                                    <li>........................................................</li>
+                                </ol>
+                            </div>
+                        </div>
+
+                        <!-- PETUNJUK PENGGUNAAN KELOMPOK -->
+                        <div class="bg-amber-50 border border-amber-200 p-3 rounded">
+                            <span class="font-bold text-amber-900 block mb-1">Petunjuk Kerja Kelompok:</span>
+                            <ul class="list-disc list-inside text-amber-800 text-xs space-y-0.5">
+                                <li>Bentuklah kelompok heterogen yang terdiri atas 4–5 peserta didik.</li>
+                                <li>Bacalah ilustrasi studi kasus di bawah ini bersama anggota kelompokmu dengan cermat!</li>
+                                <li>Diskusikan jawaban untuk setiap pertanyaan analisis masalah secara kolaboratif.</li>
+                                <li>Tuliskan hasil diskusi pada kolom yang tersedia dan siapkan perwakilan kelompok untuk presentasi.</li>
+                            </ul>
+                        </div>
+
+                        <!-- STUDI KASUS KELOMPOK -->
+                        <div class="space-y-2">
+                            <h4 class="font-bold text-slate-800 uppercase">A. Orientasi Masalah / Studi Kasus Kelompok</h4>
+                            <p class="text-slate-700 bg-white p-3 rounded border border-slate-200 leading-relaxed italic">
+                                "Di sekolah, Budi dipercaya menjadi bendahara kelas. Suatu hari, Budi membutuhkan uang untuk membeli buku latihan yang mendesak, namun uang tabungannya tertinggal di rumah. Budi berencana menggunakan uang kas kelas terlebih dahulu tanpa memberitahu wali kelas maupun kawan-kawannya, dengan niat akan menggantinya besok pagi. Bagaimana pandangan kelompokmu terhadap tindakan Budi terkait prinsip <span class="out-bab font-bold">AMANAH</span> pada mata pelajaran <span class="out-mapel font-bold">Pendidikan Pancasila</span>?"
+                            </p>
+                        </div>
+
+                        <!-- PERTANYAAN DISKUSI KELOMPOK -->
+                        <div class="space-y-3">
+                            <h4 class="font-bold text-slate-800 uppercase">B. Pertanyaan Analisis Diskusi Kelompok</h4>
+                            
+                            <div class="space-y-1.5">
+                                <p class="font-semibold text-slate-800">1. Apakah tindakan yang dilakukan Budi sudah mencerminkan nilai <span class="out-bab">AMANAH</span>? Berikan alasan kelompokmu!</p>
+                                <div class="h-20 border border-slate-300 rounded bg-white p-2 text-slate-400 italic text-xs">Jawaban Kelompok: ....................................................................................................................................</div>
+                            </div>
+
+                            <div class="space-y-1.5">
+                                <p class="font-semibold text-slate-800">2. Apa dampak sosial dan kepercayaan yang bisa terjadi jika Budi terbiasa melakukan tindakan tersebut?</p>
+                                <div class="h-20 border border-slate-300 rounded bg-white p-2 text-slate-400 italic text-xs">Jawaban Kelompok: ....................................................................................................................................</div>
+                            </div>
+
+                            <div class="space-y-1.5">
+                                <p class="font-semibold text-slate-800">3. Rumuskan solusi terbaik yang seharusnya dilakukan Budi agar ia tetap menjaga nilai <span class="out-bab">AMANAH</span>-nya!</p>
+                                <div class="h-20 border border-slate-300 rounded bg-white p-2 text-slate-400 italic text-xs">Jawaban Kelompok: ....................................................................................................................................</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- VERSI 2: LKPD INDIVIDU -->
+                    <div class="lkpd-versi-individu page-break border border-slate-300 p-5 rounded-lg bg-slate-50 space-y-4 text-xs md:text-sm">
+                        <div class="flex justify-between items-center border-b pb-3">
+                            <div class="text-center flex-1">
+                                <h3 class="font-black text-indigo-950 text-base uppercase">LEMBAR KERJA PESERTA DIDIK (LKPD INDIVIDU)</h3>
+                                <p class="text-xs text-slate-600">Mata Pelajaran: <span class="out-mapel">Pendidikan Pancasila</span> | Topik: <span class="out-bab">AMANAH</span></p>
+                            </div>
+                        </div>
+
+                        <!-- IDENTITAS INDIVIDU -->
+                        <div class="lkpd-individu-grid grid grid-cols-1 md:grid-cols-2 gap-4 bg-white p-3 rounded border border-slate-200">
+                            <div class="space-y-1.5">
+                                <div class="flex items-center">
+                                    <span class="w-36 font-semibold text-slate-700 shrink-0">Nama Lengkap</span>
+                                    <span class="mr-2 font-bold text-slate-400">:</span>
+                                    <span class="text-slate-600">...............................................</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="w-36 font-semibold text-slate-700 shrink-0">Nomor Absen / NIS</span>
+                                    <span class="mr-2 font-bold text-slate-400">:</span>
+                                    <span class="text-slate-600">...............................................</span>
+                                </div>
+                            </div>
+                            <div class="space-y-1.5">
+                                <div class="flex items-center">
+                                    <span class="w-36 font-semibold text-slate-700 shrink-0">Kelas / Fase</span>
+                                    <span class="mr-2 font-bold text-slate-400">:</span>
+                                    <span class="out-jenjang-text font-medium text-slate-800">SMP / MTs - Kelas 7 (Fase D)</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="w-36 font-semibold text-slate-700 shrink-0">Hari / Tanggal</span>
+                                    <span class="mr-2 font-bold text-slate-400">:</span>
+                                    <span class="text-slate-600">...............................................</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PETUNJUK PENGGUNAAN INDIVIDU -->
+                        <div class="bg-emerald-50 border border-emerald-200 p-3 rounded">
+                            <span class="font-bold text-emerald-900 block mb-1">Petunjuk Pengerjaan Mandiri:</span>
+                            <ul class="list-disc list-inside text-emerald-800 text-xs space-y-0.5">
+                                <li>Kerjakan seluruh tugas di bawah ini secara mandiri dan jujur berdasarkan pemahamanmu!</li>
+                                <li>Gunakan buku teks pelajaran atau bahan ajar sebagai referensi pendukung.</li>
+                                <li>Tuliskan jawaban dengan bahasa yang runtut, jelas, dan rapi pada kolom yang disediakan.</li>
+                            </ul>
+                        </div>
+
+                        <!-- TUGAS PEMAHAMAN KONSEP & REFLEKSI DIRI -->
+                        <div class="space-y-3">
+                            <h4 class="font-bold text-slate-800 uppercase">A. Pemahaman Konsep & Penerapan Pribadi</h4>
+                            
+                            <div class="space-y-1.5">
+                                <p class="font-semibold text-slate-800">1. Jelaskan dengan bahasamu sendiri apa yang dimaksud dengan nilai <span class="out-bab">AMANAH</span> dalam mata pelajaran <span class="out-mapel">Pendidikan Pancasila</span>!</p>
+                                <div class="h-16 border border-slate-300 rounded bg-white p-2 text-slate-400 italic text-xs">Jawaban: ....................................................................................................................................</div>
+                            </div>
+
+                            <div class="space-y-1.5">
+                                <p class="font-semibold text-slate-800">2. Tuliskan 3 contoh perilaku nyata penerapan <span class="out-bab">AMANAH</span> yang sudah atau akan kamu lakukan di rumah dan di sekolah!</p>
+                                <div class="overflow-x-auto">
+                                    <table class="w-full text-left border-collapse border border-slate-300 text-xs bg-white">
+                                        <thead>
+                                            <tr class="bg-indigo-900 text-white text-center">
+                                                <th class="p-2 border border-slate-300 w-10">No</th>
+                                                <th class="p-2 border border-slate-300 w-36">Lingkungan</th>
+                                                <th class="p-2 border border-slate-300">Bentuk Perilaku Nyata (<span class="out-bab">AMANAH</span>)</th>
+                                                <th class="p-2 border border-slate-300">Manfaat yang Dirasakan</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="p-2 border border-slate-300 text-center">1</td>
+                                                <td class="p-2 border border-slate-300 font-medium">Keluarga / Rumah</td>
+                                                <td class="p-2 border border-slate-300 text-slate-400">................................................</td>
+                                                <td class="p-2 border border-slate-300 text-slate-400">................................................</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="p-2 border border-slate-300 text-center">2</td>
+                                                <td class="p-2 border border-slate-300 font-medium">Sekolah / Kelas</td>
+                                                <td class="p-2 border border-slate-300 text-slate-400">................................................</td>
+                                                <td class="p-2 border border-slate-300 text-slate-400">................................................</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="p-2 border border-slate-300 text-center">3</td>
+                                                <td class="p-2 border border-slate-300 font-medium">Masyarakat Sekitar</td>
+                                                <td class="p-2 border border-slate-300 text-slate-400">................................................</td>
+                                                <td class="p-2 border border-slate-300 text-slate-400">................................................</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="space-y-1.5">
+                                <p class="font-semibold text-slate-800">3. Refleksi Diri: Hambatan apa yang sering kamu alami dalam menjaga komitmen <span class="out-bab">AMANAH</span>, dan bagaimana cara pribadimu mengatasinya?</p>
+                                <div class="h-16 border border-slate-300 rounded bg-white p-2 text-slate-400 italic text-xs">Jawaban Refleksi: ....................................................................................................................................</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: BAHAN AJAR LENGKAP -->
+                <div id="tab4" class="tab-content hidden space-y-5">
+                    <div class="bg-indigo-700 text-white px-3 py-1 font-bold text-xs rounded w-fit uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-book-open"></i> 4. BAHAN AJAR SISWA COMPREHENSIVE
+                    </div>
+                    
+                    <div class="space-y-4 text-xs md:text-sm text-slate-800">
+                        <div class="bg-indigo-50 border-l-4 border-indigo-700 p-3 rounded">
+                            <h3 class="font-bold text-indigo-900 text-sm md:text-base mb-1">Materi Utama: <span class="out-bab">AMANAH</span></h3>
+                            <p class="text-slate-700">Mata Pelajaran: <span class="out-mapel">Pendidikan Pancasila</span> | Kelas/Fase: <span class="out-jenjang-text">SMP / MTs - Kelas 7 (Fase D)</span></p>
+                        </div>
+
+                        <!-- PARAGRAF 1: PENGERTIAN -->
+                        <div class="space-y-2">
+                            <h4 class="font-bold text-indigo-900 text-xs md:text-sm border-b pb-1">1. Pengertian dan Hakikat Sikap <span class="out-bab">AMANAH</span></h4>
+                            <p class="leading-relaxed text-slate-700">
+                                Secara bahasa, kata <span class="out-bab font-semibold">AMANAH</span> berarti jujur, terpercaya, atau sesuatu yang dititipkan kepada orang lain. Dalam konteks mata pelajaran <span class="out-mapel font-semibold">Pendidikan Pancasila</span>, sikap ini mencerminkan komitmen moral dan tanggung jawab seseorang untuk memenuhi janji, melaksanakan tugas dengan jujur, serta menjaga kepercayaan yang telah diberikan oleh orang lain maupun lembaga sosial.
+                            </p>
+                        </div>
+
+                        <!-- PARAGRAF 2: BENTUK-BENTUK -->
+                        <div class="space-y-2">
+                            <h4 class="font-bold text-indigo-900 text-xs md:text-sm border-b pb-1">2. Bentuk-Bentuk Penerapan <span class="out-bab">AMANAH</span> dalam Kehidupan</h4>
+                            <p class="leading-relaxed text-slate-700">
+                                Sikap ini tidak hanya sebatas menjaga barang titipan, melainkan mencakup spectrum yang luas dalam kehidupan bermasyarakat dan bernegara:
+                            </p>
+                            <ul class="list-disc list-inside text-slate-700 pl-3 space-y-1">
+                                <li><strong>Amanah terhadap Diri Sendiri:</strong> Menjaga kesehatan, memanfaatkan waktu belajar secara bijak, dan menghindari kebiasaan buruk.</li>
+                                <li><strong>Amanah di Lingkungan Sekolah:</strong> Mengerjakan tugas tepat waktu, menjaga fasilitas kelas, serta mengelola jabatan kelas (seperti pengurus kelas) dengan jujur.</li>
+                                <li><strong>Amanah dalam Bermasyarakat:</strong> Menjaga nama baik keluarga, mematuhi norma hukum yang berlaku, serta menjaga rahasia bersama.</li>
+                            </ul>
+                        </div>
+
+                        <!-- PARAGRAF 3: HIKMAH & MANFAAT -->
+                        <div class="space-y-2">
+                            <h4 class="font-bold text-indigo-900 text-xs md:text-sm border-b pb-1">3. Hikmah dan Keutamaan Menjaga <span class="out-bab">AMANAH</span></h4>
+                            <p class="leading-relaxed text-slate-700">
+                                Seseorang yang senantiasa menjaga kepatuhan dan kejujuran akan mendapatkan ketenangan batin, dihargai oleh lingkungan sekitar, serta dipercaya untuk memegang tanggung jawab yang lebih besar di masa depan. Sebaliknya, pengabaian terhadap nilai ini dapat merusak tatanan sosial, menghilangkan rasa saling percaya, dan memicu timbulnya perselisihan.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 5: ASESMEN LENGKAP -->
+                <div id="tab5" class="tab-content hidden space-y-6">
+                    <div class="bg-indigo-700 text-white px-3 py-1 font-bold text-xs rounded w-fit uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-clipboard-check"></i> 5. INSTRUMEN ASESMEN & EVALUASI LENGKAP
+                    </div>
+
+                    <!-- A. ASESMEN DIAGNOSTIK -->
+                    <div class="space-y-2">
+                        <h3 class="font-bold text-indigo-900 border-b-2 border-indigo-200 pb-1 text-xs md:text-sm uppercase flex items-center gap-2">
+                            <i class="fa-solid fa-stethoscope text-indigo-600"></i> A. ASESMEN DIAGNOSTIK (AWAL PEMBELAJARAN)
+                        </h3>
+                        <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 space-y-2 text-xs">
+                            <div class="font-bold text-slate-800">1. Pertanyaan Pemantik Kognitif Awal:</div>
+                            <ol class="list-decimal list-inside space-y-1 text-slate-700 pl-2">
+                                <li>Apa yang kamu pahami tentang materi <span class="out-bab">AMANAH</span>?</li>
+                                <li>Bagaimana bentuk penerapan dari <span class="out-mapel">Pendidikan Pancasila</span> di lingkungan rumah atau sekolahmu?</li>
+                            </ol>
+                            <div class="font-bold text-slate-800 pt-1">2. Pemetaan Gaya Belajar (Non-Kognitif):</div>
+                            <p class="text-slate-600">Siswa mengidentifikasi gaya belajar masing-masing: Visual (Gambar/Slide), Auditori (Mendengarkan), atau Kinestetik (Praktik).</p>
+                        </div>
+                    </div>
+
+                    <!-- B. ASESMEN FORMATIF -->
+                    <div class="space-y-3">
+                        <h3 class="font-bold text-indigo-900 border-b-2 border-indigo-200 pb-1 text-xs md:text-sm uppercase flex items-center gap-2">
+                            <i class="fa-solid fa-users-viewfinder text-indigo-600"></i> B. ASESMEN FORMATIF (PROSES PEMBELAJARAN)
+                        </h3>
+
+                        <!-- Rubrik Sikap -->
+                        <div class="space-y-1">
+                            <h4 class="font-bold text-slate-800 text-xs">1. Rubrik Observasi Sikap (Profil Pelajar Pancasila)</h4>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse border border-slate-300 text-xs">
+                                    <thead>
+                                        <tr class="bg-indigo-900 text-white uppercase">
+                                            <th class="p-2 border border-slate-300">Dimensi</th>
+                                            <th class="p-2 border border-slate-300">Indikator Penilaian</th>
+                                            <th class="p-2 border border-slate-300 text-center w-24">Skor (1-4)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="bg-white">
+                                        <tr>
+                                            <td class="p-2 border border-slate-300 font-bold">Bernalar Kritis</td>
+                                            <td class="p-2 border border-slate-300">Mampu menganalisis masalah <span class="out-bab">AMANAH</span> dengan logis.</td>
+                                            <td class="p-2 border border-slate-300 text-center">1 / 2 / 3 / 4</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-2 border border-slate-300 font-bold">Gotong Royong</td>
+                                            <td class="p-2 border border-slate-300">Aktif berdiskusi dan berkerjasama dalam kelompok.</td>
+                                            <td class="p-2 border border-slate-300 text-center">1 / 2 / 3 / 4</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Rubrik Unjuk Kerja -->
+                        <div class="space-y-1 pt-2">
+                            <h4 class="font-bold text-slate-800 text-xs">2. Rubrik Penilaian Unjuk Kerja / Presentasi Diskusi</h4>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse border border-slate-300 text-xs">
+                                    <thead>
+                                        <tr class="bg-slate-100 text-slate-800 font-bold">
+                                            <th class="p-2 border border-slate-300">Aspek</th>
+                                            <th class="p-2 border border-slate-300">Baru Berkembang (1)</th>
+                                            <th class="p-2 border border-slate-300">Layak (2)</th>
+                                            <th class="p-2 border border-slate-300">Cakap (3)</th>
+                                            <th class="p-2 border border-slate-300">Mahir (4)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="bg-white">
+                                        <tr>
+                                            <td class="p-2 border border-slate-300 font-bold">Penguasaan Materi</td>
+                                            <td class="p-2 border border-slate-300">Belum memahami materi.</td>
+                                            <td class="p-2 border border-slate-300">Memahami sebagian.</td>
+                                            <td class="p-2 border border-slate-300">Memahami dengan baik.</td>
+                                            <td class="p-2 border border-slate-300">Sangat menguasai & kritis.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-2 border border-slate-300 font-bold">Penyampaian</td>
+                                            <td class="p-2 border border-slate-300">Pasif & tidak jelas.</td>
+                                            <td class="p-2 border border-slate-300">Kurang percaya diri.</td>
+                                            <td class="p-2 border border-slate-300">Jelas & lancar.</td>
+                                            <td class="p-2 border border-slate-300">Sangat artikulatif & percaya diri.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- C. ASESMEN SUMATIF -->
+                    <div class="space-y-4">
+                        <h3 class="font-bold text-indigo-900 border-b-2 border-indigo-200 pb-1 text-xs md:text-sm uppercase flex items-center gap-2">
+                            <i class="fa-solid fa-file-pen text-indigo-600"></i> C. ASESMEN SUMATIF (AKHIR PEMBELAJARAN)
+                        </h3>
+
+                        <div class="kktp-box bg-indigo-50 border border-indigo-100 p-2.5 rounded text-xs flex items-center">
+                            <span class="w-72 font-bold text-indigo-900 shrink-0">KKTP (Kriteria Ketercapaian)</span>
+                            <span class="mr-2 font-bold text-indigo-400">:</span>
+                            <span class="text-indigo-950 font-medium">Minimum <strong class="text-indigo-700">75</strong> (Mencapai Tujuan Pembelajaran)</span>
+                        </div>
+
+                        <!-- SECTION ISIAN SINGKAT (SD 1-3) -->
+                        <div id="sectionIsian" class="space-y-2 hidden">
+                            <h4 class="font-bold text-slate-800 border-b pb-1 text-xs md:text-sm flex justify-between items-center">
+                                <span>Soal Isian Singkat</span>
+                                <span class="bg-amber-100 text-amber-800 text-[10px] px-2 py-0.5 rounded font-semibold">Khusus SD Kelas 1-3 (5 Soal)</span>
+                            </h4>
+                            <div id="containerSoalIsian" class="space-y-2 text-xs md:text-sm"></div>
+                        </div>
+
+                        <!-- SECTION PILIHAN GANDA (SD 4-6 & SMP/SMA 7-12) -->
+                        <div id="sectionPG" class="space-y-2">
+                            <h4 class="font-bold text-slate-800 border-b pb-1 text-xs md:text-sm flex justify-between items-center">
+                                <span>Soal Pilihan Ganda</span>
+                                <span id="badgePG" class="bg-indigo-100 text-indigo-800 text-[10px] px-2 py-0.5 rounded font-semibold">40 Soal</span>
+                            </h4>
+                            <div id="containerSoalPG" class="space-y-3 text-xs md:text-sm"></div>
+                        </div>
+
+                        <!-- SECTION ESSAY (SD 4-6 & SMP/SMA 7-12) -->
+                        <div id="sectionEssay" class="space-y-2 pt-2">
+                            <h4 class="font-bold text-slate-800 border-b pb-1 text-xs md:text-sm flex justify-between items-center">
+                                <span>Soal Uraian / Essay</span>
+                                <span id="badgeEssay" class="bg-indigo-100 text-indigo-800 text-[10px] px-2 py-0.5 rounded font-semibold">10 Soal</span>
+                            </h4>
+                            <div id="containerSoalEssay" class="space-y-3 text-xs md:text-sm"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 6: PENGAYAAN & REMEDIAL LENGKAP -->
+                <div id="tab6" class="tab-content hidden space-y-5">
+                    <div class="bg-indigo-700 text-white px-3 py-1 font-bold text-xs rounded w-fit uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-chart-line"></i> 6. PROGRAM INTERVENSI BELAJAR (PENGAYAAN & REMEDIAL)
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs md:text-sm">
+                        
+                        <!-- PENGAYAAN -->
+                        <div class="border border-blue-200 bg-blue-50/60 p-4 rounded-lg space-y-3">
+                            <h4 class="font-bold text-blue-950 border-b border-blue-200 pb-1 flex items-center justify-between">
+                                <span>Program Pengayaan</span>
+                                <span class="bg-blue-100 text-blue-800 text-[10px] px-2 py-0.5 rounded font-bold">Nilai ≥ 75</span>
+                            </h4>
+                            <p class="text-slate-700 leading-relaxed">
+                                Diberikan kepada siswa yang telah mencapai Kriteria Ketercapaian Tujuan Pembelajaran (KKTP) untuk memperdalam dan memperluas wawasan mengenai nilai <span class="out-bab font-semibold">AMANAH</span>.
+                            </p>
+                            <div class="bg-white p-3 rounded border border-blue-200 space-y-1 text-xs">
+                                <span class="font-bold text-blue-900">Bentuk Kegiatan:</span>
+                                <ol class="list-decimal list-inside text-slate-700 space-y-1 pl-1">
+                                    <li>Menjadi tutor sebaya bagi rekan yang mengikuti program remedial.</li>
+                                    <li>Menganalisis dan menyusun esai singkat mengenai studi kasus penerapan <span class="out-bab">AMANAH</span> di bidang kepemimpinan publik.</li>
+                                </ol>
+                            </div>
+                        </div>
+
+                        <!-- REMEDIAL -->
+                        <div class="border border-amber-200 bg-amber-50/60 p-4 rounded-lg space-y-3">
+                            <h4 class="font-bold text-amber-950 border-b border-amber-200 pb-1 flex items-center justify-between">
+                                <span>Program Remedial</span>
+                                <span class="bg-amber-100 text-amber-800 text-[10px] px-2 py-0.5 rounded font-bold">Nilai &lt; 75</span>
+                            </h4>
+                            <p class="text-slate-700 leading-relaxed">
+                                Diberikan kepada siswa yang belum mencapai KKTP melalui bimbingan terstruktur dan penyederhanaan penyampaian konsep <span class="out-mapel font-semibold">Pendidikan Pancasila</span>.
+                            </p>
+                            <div class="bg-white p-3 rounded border border-amber-200 space-y-1 text-xs">
+                                <span class="font-bold text-amber-900">Bentuk Kegiatan:</span>
+                                <ol class="list-decimal list-inside text-slate-700 space-y-1 pl-1">
+                                    <li>Bimbingan individu oleh guru mata pelajaran mengenai materi <span class="out-bab">AMANAH</span>.</li>
+                                    <li>Mengerjakan kembali tugas LKPD dan soal asesmen sumatif yang disederhanakan hingga memenuhi KKTP (75).</li>
+                                </ol>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FOOTER TANDA TANGAN -->
+                <div class="ttd-footer-grid border-t-2 border-slate-300 pt-6 mt-10 grid grid-cols-2 text-center text-xs md:text-sm">
+                    <div>
+                        <p>Mengetahui,</p>
+                        <p class="font-bold mt-0.5">Kepala Sekolah / Madrasah</p>
+                        <div class="h-16"></div>
+                        <p class="font-bold underline out-kepala">Drs. H. Muhammad Ridwan, M.Pd.</p>
+                        <p class="text-xs text-slate-600">NIP. <span class="out-nip-kepala">19730814 199903 1 001</span></p>
+                    </div>
+                    <div>
+                        <p>Dibuat Oleh,</p>
+                        <p class="font-bold mt-0.5">Guru Mata Pelajaran</p>
+                        <div class="h-16"></div>
+                        <p class="font-bold underline out-guru">Ahmad Fauzi, S.Pd.I.</p>
+                        <p class="text-xs text-slate-600">NIP. <span class="out-nip-guru">19880512 201503 1 002</span></p>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC ENGINE -->
+    <script>
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('border-indigo-600', 'text-indigo-600');
+                btn.classList.add('border-transparent', 'text-slate-500');
+            });
+
+            document.getElementById(tabId).classList.remove('hidden');
+
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.remove('border-transparent', 'text-slate-500');
+            activeBtn.classList.add('border-indigo-600', 'text-indigo-600');
+        }
+
+        function resetForm() {
+            document.getElementById('formPengaturan').reset();
+            updateDocumentValues();
+        }
+
+        function generatePerangkat(event) {
+            if(event) event.preventDefault();
+            updateDocumentValues();
+            alert('Perangkat Ajar Standar Resmi Berhasil Di-Generate!');
+        }
+
+        // BANK DATA TEMPLATE SOAL DINAMIS
+        const daftarVariasiPG = [
+            {
+                tanya: "Seseorang yang menerapkan prinsip dari {bab} dalam kehidupan sehari-hari akan cenderung...",
+                opt: ["A. Menunjukkan sikap konsisten dan bertanggung jawab", "B. Melakukan tugas hanya jika diawasi guru", "C. Mengabaikan aturan yang berlaku", "D. Bersikap pasif terhadap persoalan di sekitar"],
+                kunci: "A"
+            },
+            {
+                tanya: "Langkah awal yang paling tepat untuk memecahkan persoalan yang berkaitan dengan {bab} di lingkungan sekolah adalah...",
+                opt: ["A. Mengabaikan masalah tersebut agar selesai dengan sendirinya", "B. Mengidentifikasi fakta masalah dan melakukan diskusi reflektif", "C. Menyalahkan pihak lain tanpa bukti empiris", "D. Mengambil tindakan tergesa-gesa tanpa pertimbangan logis"],
+                kunci: "B"
+            },
+            {
+                tanya: "Berikut ini yang *bukan* merupakan contoh perilaku yang mencerminkan nilai-nilai {bab} pada {mapel} adalah...",
+                opt: ["A. Membantu sesama dengan penuh keikhlasan", "B. Menjalankan kewajiban belajar secara disiplin", "C. Menunda-nunda pekerjaan hingga batas waktu berakhir", "D. Menerima hasil usaha dengan sikap tawakal"],
+                kunci: "C"
+            },
+            {
+                tanya: "Bagaimana cara terbaik dalam membiasakan diri menerapkan {bab} dalam interaksi harian?",
+                opt: ["A. Berlatih secara bertahap dan konsisten dalam setiap tindakan", "B. Cukup dihafalkan tanpa perlu dipraktikkan", "C. Mengandalkan bantuan orang lain sepenuhnya", "D. Menerapkannya hanya saat dinilai oleh guru"],
+                kunci: "A"
+            },
+            {
+                tanya: "Manfaat utama yang diperoleh ketika seseorang senantiasa menjaga dan mengamalkan nilai-nilai {bab} adalah...",
+                opt: ["A. Memperoleh pujian sementara dari kawan sekelas", "B. Ketenangan jiwa dan meningkatnya kepercayaan dari orang lain", "C. Menjadi lebih populer di lingkungan sekolah", "D. Memiliki kekuasaan penuh atas orang lain"],
+                kunci: "B"
+            }
+        ];
+
+        const daftarVariasiEssay = [
+            "Jelaskan secara rincikan bagaimana penguasaan konsep {bab} pada {mapel} dapat memberikan kontribusi nyata dalam menciptakan lingkungan belajar yang kondusif!",
+            "Berikan satu contoh studi kasus nyata yang berkaitan dengan topik {bab}, lalu uraikan langkah-langkah solutif yang dapat kamu lakukan sebagai seorang siswa!",
+            "Mengapa nilai-nilai yang terkandung dalam {bab} sangat krusial untuk diterapkan pada era digital saat ini? Uraikan pendapatmu!",
+            "Bagaimana hubungan keterkaitan antara pemahaman materi {bab} dengan pembentukan karakter Profil Pelajar Pancasila?",
+            "Sebutkan 3 tantangan utama yang sering dihadapi dalam menerapkan {bab} serta berikan strategi konkrit untuk mengatasinya!"
+        ];
+
+        const daftarIsianSingkat = [
+            "Sebutkan salah satu contoh perilaku positif terkait materi {bab} di lingkungan sekolah!",
+            "Perilaku yang senantiasa mencerminkan nilai-nilai {bab} akan mendatangkan rasa...",
+            "Sebutkan nama mata pelajaran yang mempelajari tentang nilai-nilai {bab}!",
+            "Sikap saling menghargai dan membantu sesama merupakan cerminan dari...",
+            "Tuliskan satu tindakan nyata yang dapat kamu lakukan besok pagi untuk menerapkan {bab}!"
+        ];
+
+        // ENGINE GENERATOR
+        function updateDocumentValues() {
+            const jenjangVal = document.getElementById('inputJenjang').value;
+            const jenjangText = document.getElementById('inputJenjang').options[document.getElementById('inputJenjang').selectedIndex].text;
+            const mapel = document.getElementById('inputMapel').value;
+            const bab = document.getElementById('inputBab').value || 'Materi Utama';
+            const waktu = document.getElementById('inputWaktu').value;
+            const model = document.getElementById('inputModel').value;
+            const guru = document.getElementById('inputGuru').value || 'Nama Guru';
+            const nipGuru = document.getElementById('inputNipGuru').value || '-';
+            const kepala = document.getElementById('inputKepala').value || 'Nama Kepala Sekolah';
+            const nipKepala = document.getElementById('inputNipKepala').value || '-';
+            const sekolah = document.getElementById('inputSekolah').value || 'Nama Sekolah';
+
+            // Sync Text
+            document.querySelectorAll('.out-jenjang-text').forEach(el => el.textContent = jenjangText);
+            document.querySelectorAll('.out-mapel').forEach(el => el.textContent = mapel);
+            document.querySelectorAll('.out-bab').forEach(el => el.textContent = bab);
+            document.querySelectorAll('.out-waktu').forEach(el => el.textContent = waktu);
+            document.querySelectorAll('.out-model').forEach(el => el.textContent = model);
+            document.querySelectorAll('.out-guru').forEach(el => el.textContent = guru);
+            document.querySelectorAll('.out-nip-guru').forEach(el => el.textContent = nipGuru);
+            document.querySelectorAll('.out-kepala').forEach(el => el.textContent = kepala);
+            document.querySelectorAll('.out-nip-kepala').forEach(el => el.textContent = nipKepala);
+            document.querySelectorAll('.out-sekolah').forEach(el => el.textContent = sekolah);
+
+            // LOGIKA GENERATE SOAL
+            const secIsian = document.getElementById('sectionIsian');
+            const secPG = document.getElementById('sectionPG');
+            const secEssay = document.getElementById('sectionEssay');
+            
+            const contIsian = document.getElementById('containerSoalIsian');
+            const contPG = document.getElementById('containerSoalPG');
+            const contEssay = document.getElementById('containerSoalEssay');
+
+            contIsian.innerHTML = '';
+            contPG.innerHTML = '';
+            contEssay.innerHTML = '';
+
+            const isSDBawah = ['SD_1', 'SD_2', 'SD_3'].includes(jenjangVal);
+            const isSDAtas = ['SD_4', 'SD_5', 'SD_6'].includes(jenjangVal);
+
+            if (isSDBawah) {
+                secIsian.classList.remove('hidden');
+                secPG.classList.add('hidden');
+                secEssay.classList.add('hidden');
+
+                for (let i = 0; i < 5; i++) {
+                    let teksSoal = daftarIsianSingkat[i % daftarIsianSingkat.length]
+                        .replace(/{bab}/g, bab)
+                        .replace(/{mapel}/g, mapel);
+
+                    contIsian.innerHTML += `
+                        <div class="bg-slate-50 p-2.5 rounded border border-slate-200">
+                            <p class="font-medium"><strong>${i+1}.</strong> ${teksSoal} ....................................................</p>
+                        </div>
+                    `;
+                }
+            } else {
+                secIsian.classList.add('hidden');
+                secPG.classList.remove('hidden');
+                secEssay.classList.remove('hidden');
+
+                let totalPG = isSDAtas ? 10 : 40;
+                let totalEssay = isSDAtas ? 5 : 10;
+
+                document.getElementById('badgePG').textContent = `${totalPG} Soal`;
+                document.getElementById('badgeEssay').textContent = `${totalEssay} Soal`;
+
+                // SOAL PG
+                for (let i = 0; i < totalPG; i++) {
+                    let item = daftarVariasiPG[i % daftarVariasiPG.length];
+                    let pertanyaan = item.tanya.replace(/{bab}/g, bab).replace(/{mapel}/g, mapel);
+                    
+                    contPG.innerHTML += `
+                        <div class="bg-slate-50 p-2.5 rounded border border-slate-200">
+                            <p class="font-semibold"><strong>${i+1}.</strong> ${pertanyaan}</p>
+                            <div class="ml-4 grid grid-cols-1 md:grid-cols-2 gap-1 text-slate-600 mt-1">
+                                <div>${item.opt[0]}</div>
+                                <div>${item.opt[1]}</div>
+                                <div>${item.opt[2]}</div>
+                                <div>${item.opt[3]}</div>
+                            </div>
+                            <p class="text-[11px] text-emerald-700 font-bold mt-1">Kunci Jawaban: ${item.kunci}</p>
+                        </div>
+                    `;
+                }
+
+                // SOAL ESSAY
+                for (let i = 0; i < totalEssay; i++) {
+                    let teksEssay = daftarVariasiEssay[i % daftarVariasiEssay.length]
+                        .replace(/{bab}/g, bab)
+                        .replace(/{mapel}/g, mapel);
+
+                    contEssay.innerHTML += `
+                        <div class="bg-slate-50 p-2.5 rounded border border-slate-200">
+                            <p class="font-semibold"><strong>${i+1}.</strong> ${teksEssay}</p>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        function downloadWord() {
+            // Kloning konten dokumen agar tidak merusak tampilan web
+            const clone = document.getElementById("exportContent").cloneNode(true);
+            
+            // Hapus elemen navigasi tab (no-print)
+            clone.querySelectorAll('.no-print').forEach(el => el.remove());
+            
+            // Tampilkan semua tab saat diunduh ke Word dan pastikan setiap bagian dimulai di halaman baru (lembar pertama setelah bagian sebelumnya)
+            clone.querySelectorAll('.tab-content').forEach((el, idx) => {
+                el.classList.remove('hidden');
+                if (idx > 0) {
+                    const pageBreak = document.createElement('p');
+                    pageBreak.style.pageBreakBefore = 'always';
+                    pageBreak.style.margin = '0';
+                    pageBreak.style.padding = '0';
+                    pageBreak.style.lineHeight = '0';
+                    pageBreak.style.fontSize = '1pt';
+                    pageBreak.innerHTML = '<br clear="all" style="mso-special-character:line-break; page-break-before:always" />';
+                    el.parentNode.insertBefore(pageBreak, el);
+                }
+            });
+
+            // 1. Pastikan Header Utama rata tengah (center) di Word
+            const mainHeader = clone.querySelector('.doc-main-header');
+            if (mainHeader) {
+                mainHeader.setAttribute('align', 'center');
+                mainHeader.style.textAlign = 'center';
+                mainHeader.style.borderBottom = '2px solid #1e1b4b';
+                mainHeader.style.paddingBottom = '12px';
+                mainHeader.style.marginBottom = '16px';
+                mainHeader.querySelectorAll('h1, h2, p').forEach(el => {
+                    el.setAttribute('align', 'center');
+                    el.style.textAlign = 'center';
+                    el.style.margin = '4px 0';
+                });
+            }
+
+            // 2. Ubah grid Informasi Umum menjadi Tabel Klasik Word agar titik dua (:) sejajar sempurna
+            const infoGrid = clone.querySelector('.info-umum-grid');
+            if (infoGrid) {
+                const guru = document.getElementById('inputGuru').value || 'Nama Guru';
+                const sekolah = document.getElementById('inputSekolah').value || 'Nama Sekolah';
+                const mapel = document.getElementById('inputMapel').value;
+                const jenjangText = document.getElementById('inputJenjang').options[document.getElementById('inputJenjang').selectedIndex].text;
+                const waktu = document.getElementById('inputWaktu').value;
+                const model = document.getElementById('inputModel').value;
+
+                const infoTable = document.createElement('table');
+                infoTable.style.width = '100%';
+                infoTable.style.borderCollapse = 'collapse';
+                infoTable.style.backgroundColor = '#f8fafc';
+                infoTable.style.border = '1px solid #cbd5e1';
+                infoTable.style.marginBottom = '16px';
+                infoTable.innerHTML = `
+                    <tr>
+                        <td style="width: 22%; padding: 5px 8px; font-weight: bold; color: #334155;">Nama Penyusun</td>
+                        <td style="width: 2%; padding: 5px 2px; font-weight: bold; text-align: center;">:</td>
+                        <td style="width: 26%; padding: 5px 8px;">${guru}</td>
+                        <td style="width: 22%; padding: 5px 8px; font-weight: bold; color: #334155;">Tahun Ajaran / Sem</td>
+                        <td style="width: 2%; padding: 5px 2px; font-weight: bold; text-align: center;">:</td>
+                        <td style="width: 26%; padding: 5px 8px;">2026/2027 (Ganjil)</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px 8px; font-weight: bold; color: #334155;">Satuan Pendidikan</td>
+                        <td style="padding: 5px 2px; font-weight: bold; text-align: center;">:</td>
+                        <td style="padding: 5px 8px;">${sekolah}</td>
+                        <td style="padding: 5px 8px; font-weight: bold; color: #334155;">Alokasi Waktu</td>
+                        <td style="padding: 5px 2px; font-weight: bold; text-align: center;">:</td>
+                        <td style="padding: 5px 8px;">${waktu}</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px 8px; font-weight: bold; color: #334155;">Mata Pelajaran</td>
+                        <td style="padding: 5px 2px; font-weight: bold; text-align: center;">:</td>
+                        <td style="padding: 5px 8px;">${mapel}</td>
+                        <td style="padding: 5px 8px; font-weight: bold; color: #334155;">Model Pembelajaran</td>
+                        <td style="padding: 5px 2px; font-weight: bold; text-align: center;">:</td>
+                        <td style="padding: 5px 8px;">${model}</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px 8px; font-weight: bold; color: #334155;">Jenjang / Kelas / Fase</td>
+                        <td style="padding: 5px 2px; font-weight: bold; text-align: center;">:</td>
+                        <td style="padding: 5px 8px;">${jenjangText}</td>
+                        <td style="padding: 5px 8px; font-weight: bold; color: #334155;">Target Peserta Didik</td>
+                        <td style="padding: 5px 2px; font-weight: bold; text-align: center;">:</td>
+                        <td style="padding: 5px 8px;">Reguler / Tipikal (28-32 Siswa)</td>
+                    </tr>
+                `;
+                infoGrid.parentNode.replaceChild(infoTable, infoGrid);
+            }
+
+            // 3. Ubah kotak KKTP menjadi Tabel sejajar titik dua (:)
+            const kktpBox = clone.querySelector('.kktp-box');
+            if (kktpBox) {
+                const kktpTable = document.createElement('table');
+                kktpTable.style.width = '100%';
+                kktpTable.style.borderCollapse = 'collapse';
+                kktpTable.style.backgroundColor = '#eef2ff';
+                kktpTable.style.border = '1px solid #c7d2fe';
+                kktpTable.style.marginBottom = '12px';
+                kktpTable.innerHTML = `
+                    <tr>
+                        <td style="width: 32%; padding: 6px 8px; font-weight: bold; color: #1e1b4b;">KKTP (Kriteria Ketercapaian)</td>
+                        <td style="width: 2%; padding: 6px 2px; font-weight: bold; text-align: center;">:</td>
+                        <td style="width: 66%; padding: 6px 8px; color: #1e1b4b;">Minimum <strong>75</strong> (Mencapai Tujuan Pembelajaran)</td>
+                    </tr>
+                `;
+                kktpBox.parentNode.replaceChild(kktpTable, kktpBox);
+            }
+
+            // 4. Ubah Identitas Kelompok & Individu LKPD menjadi Tabel sejajar titik dua (:) + pemisah halaman antar versi LKPD
+            const lkpdGrid = clone.querySelector('.lkpd-identitas-grid');
+            if (lkpdGrid) {
+                const jenjangText = document.getElementById('inputJenjang').options[document.getElementById('inputJenjang').selectedIndex].text;
+                const lkpdTable = document.createElement('table');
+                lkpdTable.style.width = '100%';
+                lkpdTable.style.borderCollapse = 'collapse';
+                lkpdTable.style.backgroundColor = '#ffffff';
+                lkpdTable.style.border = '1px solid #cbd5e1';
+                lkpdTable.innerHTML = `
+                    <tr>
+                        <td style="width: 18%; padding: 5px 8px; font-weight: bold;">Nama Kelompok</td>
+                        <td style="width: 2%; padding: 5px 2px; font-weight: bold;">:</td>
+                        <td style="width: 35%; padding: 5px 8px;">....................................</td>
+                        <td style="width: 18%; padding: 5px 8px; font-weight: bold; vertical-align: top;" rowspan="3">Anggota Kelompok</td>
+                        <td style="width: 2%; padding: 5px 2px; font-weight: bold; vertical-align: top;" rowspan="3">:</td>
+                        <td style="width: 25%; padding: 5px 8px; vertical-align: top;" rowspan="3">
+                            1. ........................ (Ketua)<br>
+                            2. ........................<br>
+                            3. ........................<br>
+                            4. ........................
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px 8px; font-weight: bold;">Kelas / Fase</td>
+                        <td style="padding: 5px 2px; font-weight: bold;">:</td>
+                        <td style="padding: 5px 8px;">${jenjangText}</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px 8px; font-weight: bold;">Hari / Tanggal</td>
+                        <td style="padding: 5px 2px; font-weight: bold;">:</td>
+                        <td style="padding: 5px 8px;">....................................</td>
+                    </tr>
+                `;
+                lkpdGrid.parentNode.replaceChild(lkpdTable, lkpdGrid);
+            }
+
+            const lkpdIndividuGrid = clone.querySelector('.lkpd-individu-grid');
+            if (lkpdIndividuGrid) {
+                const jenjangText = document.getElementById('inputJenjang').options[document.getElementById('inputJenjang').selectedIndex].text;
+                const lkpdIndTable = document.createElement('table');
+                lkpdIndTable.style.width = '100%';
+                lkpdIndTable.style.borderCollapse = 'collapse';
+                lkpdIndTable.style.backgroundColor = '#ffffff';
+                lkpdIndTable.style.border = '1px solid #cbd5e1';
+                lkpdIndTable.innerHTML = `
+                    <tr>
+                        <td style="width: 18%; padding: 5px 8px; font-weight: bold;">Nama Lengkap</td>
+                        <td style="width: 2%; padding: 5px 2px; font-weight: bold;">:</td>
+                        <td style="width: 30%; padding: 5px 8px;">....................................</td>
+                        <td style="width: 18%; padding: 5px 8px; font-weight: bold;">Kelas / Fase</td>
+                        <td style="width: 2%; padding: 5px 2px; font-weight: bold;">:</td>
+                        <td style="width: 30%; padding: 5px 8px;">${jenjangText}</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px 8px; font-weight: bold;">No. Absen / NIS</td>
+                        <td style="padding: 5px 2px; font-weight: bold;">:</td>
+                        <td style="padding: 5px 8px;">....................................</td>
+                        <td style="padding: 5px 8px; font-weight: bold;">Hari / Tanggal</td>
+                        <td style="padding: 5px 2px; font-weight: bold;">:</td>
+                        <td style="padding: 5px 8px;">....................................</td>
+                    </tr>
+                `;
+                lkpdIndividuGrid.parentNode.replaceChild(lkpdIndTable, lkpdIndividuGrid);
+            }
+
+            const lkpdIndividuBox = clone.querySelector('.lkpd-versi-individu');
+            if (lkpdIndividuBox) {
+                const pbLkpd = document.createElement('p');
+                pbLkpd.style.pageBreakBefore = 'always';
+                pbLkpd.style.margin = '0';
+                pbLkpd.style.padding = '0';
+                pbLkpd.style.lineHeight = '0';
+                pbLkpd.style.fontSize = '1pt';
+                pbLkpd.innerHTML = '<br clear="all" style="mso-special-character:line-break; page-break-before:always" />';
+                lkpdIndividuBox.parentNode.insertBefore(pbLkpd, lkpdIndividuBox);
+            }
+
+            // 5. Ubah Footer Tanda Tangan menjadi Tabel 2 Kolom Rata Tengah di Word
+            const ttdGrid = clone.querySelector('.ttd-footer-grid');
+            if (ttdGrid) {
+                const kepala = document.getElementById('inputKepala').value || 'Nama Kepala Sekolah';
+                const nipKepala = document.getElementById('inputNipKepala').value || '-';
+                const guru = document.getElementById('inputGuru').value || 'Nama Guru';
+                const nipGuru = document.getElementById('inputNipGuru').value || '-';
+
+                const ttdTable = document.createElement('table');
+                ttdTable.style.width = '100%';
+                ttdTable.style.marginTop = '32px';
+                ttdTable.style.borderTop = '2px solid #cbd5e1';
+                ttdTable.innerHTML = `
+                    <tr>
+                        <td style="width: 50%; text-align: center; padding-top: 16px;">
+                            <p style="margin: 2px 0;">Mengetahui,</p>
+                            <p style="margin: 2px 0; font-weight: bold;">Kepala Sekolah / Madrasah</p>
+                            <br><br><br>
+                            <p style="margin: 2px 0; font-weight: bold; text-decoration: underline;">${kepala}</p>
+                            <p style="margin: 2px 0; font-size: 10pt;">NIP. ${nipKepala}</p>
+                        </td>
+                        <td style="width: 50%; text-align: center; padding-top: 16px;">
+                            <p style="margin: 2px 0;">Dibuat Oleh,</p>
+                            <p style="margin: 2px 0; font-weight: bold;">Guru Mata Pelajaran</p>
+                            <br><br><br>
+                            <p style="margin: 2px 0; font-weight: bold; text-decoration: underline;">${guru}</p>
+                            <p style="margin: 2px 0; font-size: 10pt;">NIP. ${nipGuru}</p>
+                        </td>
+                    </tr>
+                `;
+                ttdGrid.parentNode.replaceChild(ttdTable, ttdGrid);
+            }
+
+            // Styling tabel standar untuk ATP & Rubrik di Word
+            clone.querySelectorAll('table').forEach(tbl => {
+                if (!tbl.style.width) tbl.style.width = '100%';
+                tbl.style.borderCollapse = 'collapse';
+            });
+
+            const header = "<html xmlns:o='urn:schemas-microsoft-com:office:office' "+
+                "xmlns:w='urn:schemas-microsoft-com:office:word' "+
+                "xmlns='http://www.w3.org/TR/REC-html40'>"+
+                "<head><meta charset='utf-8'><title>Perangkat Ajar Standar</title>" +
+                "<style>" +
+                "body { font-family: 'Calibri', 'Arial', sans-serif; font-size: 11pt; line-height: 1.4; color: #1e293b; }" +
+                "table { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 10.5pt; }" +
+                "th, td { padding: 6px 8px; vertical-align: top; }" +
+                ".border-slate-300 { border: 1px solid #94a3b8; }" +
+                ".bg-indigo-900 { background-color: #1e1b4b; color: #ffffff; }" +
+                ".bg-indigo-700 { background-color: #4338ca; color: #ffffff; padding: 4px 10px; font-weight: bold; display: inline-block; }" +
+                "h1 { font-size: 15pt; font-weight: bold; text-align: center; margin: 0; }" +
+                "h2 { font-size: 12pt; font-weight: bold; text-align: center; margin: 4px 0; }" +
+                "h3 { font-size: 11.5pt; font-weight: bold; color: #1e1b4b; border-bottom: 1px solid #c7d2fe; padding-bottom: 3px; margin-top: 14px; }" +
+                "</style></head><body>";
+            const footer = "</body></html>";
+            const sourceHTML = header + clone.innerHTML + footer;
+            
+            const blob = new Blob(['﻿', sourceHTML], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const fileDownload = document.createElement("a");
+            document.body.appendChild(fileDownload);
+            fileDownload.href = url;
+            fileDownload.download = 'Perangkat_Ajar_Lengkap.doc';
+            fileDownload.click();
+            document.body.removeChild(fileDownload);
+            URL.revokeObjectURL(url);
+        }
+
+        document.querySelectorAll('input, select').forEach(input => {
+            input.addEventListener('change', updateDocumentValues);
+        });
+
+        updateDocumentValues();
+    </script>
+</body>
+</html>
